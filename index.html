@@ -123,7 +123,7 @@
   }
 </style>
 </head>
-<body>
+<body id="top" data-payment="unset">
 <div class="wrap">
   <header class="masthead">
     <div class="mark" aria-hidden="true">A</div>
@@ -240,7 +240,10 @@
     cta.addEventListener("click", function (event) {
       event.preventDefault();
       const gate = document.querySelector(".gate");
-      if (gate) gate.scrollIntoView({ block: "center", behavior: "smooth" });
+      if (gate) {
+        const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        gate.scrollIntoView({ block: "center", behavior: smooth ? "smooth" : "auto" });
+      }
     });
   })();
 </script>
